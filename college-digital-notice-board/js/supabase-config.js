@@ -3,7 +3,7 @@ const SUPABASE_URL = "https://xivsdnejrafuaoyclsna.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JIRCEBMK071t9KZc7fbPAA_rdnKNvAo";
 
 if (!window.supabase || typeof window.supabase.createClient !== "function") {
-    throw new Error("Supabase JS v2 failed to load. Check the CDN request and retry.");
+    throw new Error("Supabase JS v2 failed to load. Rebuild the local client bundle and retry.");
 }
 
 const AUTH_STORAGE_MODE_KEY = "cdnb_supabase_auth_storage_mode";

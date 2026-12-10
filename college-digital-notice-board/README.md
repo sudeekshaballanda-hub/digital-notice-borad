@@ -109,6 +109,8 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000/college-digital-notice-board/`. Configure the matching redirect URL in Supabase Auth before testing email confirmation or password recovery.
 
+For development or when updating dependencies, run `npm ci` followed by `npm run build:supabase` from the project directory. The generated `js/supabase-client.bundle.js` is loaded locally by the HTML pages and should be included in static deployments.
+
 ## Resetting demo data
 
 Use **Reset Demo Data** in the administrator overview. The reset restores notices and activity while preserving other browser data unless a full account reset is explicitly chosen in the implementation.
