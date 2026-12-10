@@ -80,10 +80,11 @@ CSS breakpoints are implemented at 360 px, 600 px, 760 px, 1024 px and 1280 px. 
 
 | Check | Result | Notes |
 |---|---|---|
-| Registration metadata | Pass (mocked browser client) | Verified the registration handler calls Supabase `signUp` with `full_name`, `student_id`, `department`, `course` and `semester`, and sends the normalized email/password. No live user was created. |
+| Registration metadata | Pass (mocked browser client) | Verified the registration handler calls Supabase `signUp` with `full_name`, `student_id`, `department`, `course` and numeric `semester` metadata, and sends the normalized email/password. No live user was created. |
 | Duplicate email / student ID messages | Pass (mocked Auth/database errors) | Verified Auth duplicate-email and unique `student_id` errors map to student-facing messages. Actual rejection depends on Supabase Auth and the database uniqueness constraint. |
 | Login / invalid credentials | Pass (mocked browser client) | Verified `signInWithPassword` receives the email/password and invalid credentials are displayed. No live login was attempted. |
 | Profile access and dashboard guard | Pass (mocked profile and no-session browser navigation) | A profile row is required for student routes. An unauthenticated dashboard navigation redirected to student login. |
 | Logout | Pass (mocked Auth client) | Verified local student Auth state clears through `signOut({ scope: "local" })`. Live token revocation was not tested. |
-| Auth client and schema columns | Pass (read-only checks) | Browser confirmed the Supabase client methods load. Zero-row reads confirmed `id`, `email`, and the five requested profile columns exist. |
-| Trigger, column types, RLS, live signup | Not verified | No SQL definitions or Dashboard access were available. No live Auth user or profile was created during testing. |
+| Profile columns and frontend mapping | Confirmed (user-provided schema) | `public.profiles` has `id`, `full_name`, `student_id`, `email`, `department`, `course`, `sem`, `created_at` and `updated_at`. The frontend sends numeric `semester` metadata, reads/updates `sem`, and formats the result as `Semester N` for the UI. |
+| Profile trigger and semester conversion | Confirmed by user | `on_auth_user_created` on `auth.users` executes `public.handle_new_user()`. The trigger normalizes labels such as `Semester 5` with `regexp_replace` and uses `jsonb_populate_record` to map the value to the actual `sem` column type. |
+| RLS and live signup | Not verified/tested | RLS policies were not inspected, and no live Auth user or profile was created during this testing. |
