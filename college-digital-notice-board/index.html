@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Digital Notice Board</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/landing.css">
+</head>
+<body id="top" data-access="public">
+  <header class="site-header" data-site-header></header>
+  <main class="main-content">
+    <section class="hero"><div class="container landing-hero"><div class="landing-hero-copy"><p class="eyebrow">Central Institute of Technology</p><h1>Stay Informed. Stay Connected.</h1><p>The trusted central source for examinations, placements, events, holidays, scholarships, sports, and every official college announcement.</p><div class="hero-actions"><a class="button button-primary" href="student-register.html">Create Student Account</a><a class="button button-secondary" href="notices.html">Explore Notices</a></div><div id="important-announcement"></div></div><div id="landing-preview" class="landing-preview" aria-label="Live notice board dashboard preview"></div></div></section>
+    <div class="container">
+      <section id="home-stats" class="stats-strip" aria-label="Notice statistics"></section>
+      <section class="section"><div class="section-heading"><div><p class="eyebrow">Latest Updates</p><h2>Latest Announcements</h2></div><a class="button button-outline" href="notices.html">View all notices</a></div><div id="latest-notices" class="grid notice-grid"></div></section>
+      <section class="section"><div class="section-heading"><div><p class="eyebrow">Do not miss</p><h2>Important Notices</h2></div></div><div id="important-notices" class="grid notice-grid"></div></section>
+      <section class="section"><div class="section-heading"><div><p class="eyebrow">Explore</p><h2>Notice Categories</h2></div><a class="button button-outline" href="categories.html">View all categories</a></div><div id="home-categories" class="category-grid"></div></section>
+      <section class="section"><div class="section-heading"><div><p class="eyebrow">Our Purpose</p><h2>Why a digital notice board?</h2></div></div><div class="benefits-grid"><article class="benefit"><h3>Never Miss Deadlines</h3><p>Priority and expiry information keep important dates visible.</p></article><article class="benefit"><h3>One Trusted Source</h3><p>Official campus announcements live in one searchable place.</p></article><article class="benefit"><h3>Access Anywhere</h3><p>Responsive browsing works across phones, tablets and computers.</p></article><article class="benefit"><h3>Filter What Matters</h3><p>Category and priority tools surface relevant college updates.</p></article></div></section>
+      <section class="section"><div class="section-heading"><div><p class="eyebrow">Simple workflow</p><h2>How it works</h2></div></div><div class="how-grid"><article class="how-card"><h3>Admin publishes</h3><p>An administrator creates and validates an official notice.</p></article><article class="how-card"><h3>Notice is prioritised</h3><p>The notice receives a category, priority and publication dates.</p></article><article class="how-card"><h3>Students browse or save</h3><p>Students can explore public notices or log in to save them.</p></article><article class="how-card"><h3>Stay ahead</h3><p>NEW labels and expiry counts make deadlines easy to track.</p></article></div></section>
+      <section class="section final-cta"><div><p class="eyebrow">Student access</p><h2>Create your student account</h2><p class="muted">Save notices and personalise your college dashboard.</p></div><div class="hero-actions"><a class="button button-primary" href="student-register.html">Create Account</a><a class="button button-outline" href="notices.html">Browse as Guest</a></div></section>
+    </div>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+  <script defer src="js/core/config.js"></script><script defer src="js/core/utils.js"></script><script defer src="js/core/storage.js"></script><script defer src="js/core/seed.js"></script><script defer src="js/core/migration.js"></script>
+  <script defer src="js/services/validation.js"></script><script defer src="js/services/auth-service.js"></script><script defer src="js/services/admin-auth-service.js"></script><script defer src="js/services/student-auth-service.js"></script><script defer src="js/services/notice-service.js"></script><script defer src="js/services/activity-service.js"></script><script defer src="js/services/student-prefs-service.js"></script><script defer src="js/services/access-guard.js"></script>
+  <script defer src="js/ui/icons.js"></script><script defer src="js/ui/components.js"></script><script defer src="js/ui/layout.js"></script><script defer src="js/pages/landing.js"></script>
+</body>
+</html>

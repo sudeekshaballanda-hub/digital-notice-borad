@@ -1,0 +1,55 @@
+/* Purpose: Defines the premium dark design tokens and optional light theme. */
+:root {
+  --canvas: #B8A99A;
+  --bg: #191A19;
+  --sidebar: #171817;
+  --surface: #242522;
+  --surface-2: #2D2D29;
+  --gold: #C6A36A;
+  --bronze: #A98250;
+  --text: #F1E9DC;
+  --text-muted: #AAA398;
+  --border: rgba(241,233,220,.08);
+  --border-accent: rgba(198,163,106,.35);
+  --urgent: #C8645A;
+  --important: #D4A24C;
+  --normal: #8C8A82;
+  --success: #7FA37A;
+  --info: #7E9BB5;
+  --gold-soft: rgba(198,163,106,.12);
+  --shadow: 0 12px 36px rgba(0,0,0,.38);
+  --font-ui: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+}
+:root[data-theme="light"] {
+  --canvas: #D2C7B8;
+  --bg: #F3EEE5;
+  --sidebar: #252824;
+  --surface: #FCF9F2;
+  --surface-2: #EEE8DD;
+  --gold: #A67D3C;
+  --bronze: #886438;
+  --text: #242724;
+  --text-muted: #68675F;
+  --border: rgba(36,39,36,.11);
+  --border-accent: rgba(166,125,60,.42);
+  --urgent: #A84C44;
+  --important: #A87525;
+  --normal: #696962;
+  --success: #557857;
+  --info: #58748E;
+  --gold-soft: rgba(166,125,60,.12);
+  --shadow: 0 12px 36px rgba(65,54,40,.16);
+}

@@ -1,0 +1,23 @@
+/* Purpose: Shares the app-shell composition for student and profile views. */
+.app-shell { display:grid; grid-template-columns:230px minmax(0,1fr); min-height:78vh; background:var(--sidebar); }
+.app-sidebar { background:var(--sidebar); border-right:1px solid var(--border); padding:20px 12px; }
+.app-sidebar .brand { margin:4px 10px 24px; }
+.app-nav { display:grid; gap:5px; }
+.app-nav a,.app-nav button { width:100%; border:0; border-radius:var(--radius-sm); background:transparent; color:var(--text-muted); padding:11px 12px; text-align:left; }
+.app-nav a.active,.app-nav a:hover,.app-nav button:hover { color:var(--text); background:var(--gold-soft); box-shadow:inset 3px 0 0 var(--gold); }
+.app-main { min-width:0; background:var(--bg); }
+.app-topbar { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 var(--space-5); background:var(--surface); border-bottom:1px solid var(--border); }
+.app-content { padding:var(--space-5); }
+.student-chips { display:flex; gap:8px; flex-wrap:wrap; }
+.student-chip { padding:5px 10px; border:1px solid var(--border-accent); border-radius:999px; color:var(--gold); background:var(--gold-soft); font-size:.78rem; }
+.profile-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--space-5); }
+.profile-head { display:flex; align-items:center; gap:16px; }
+.profile-avatar { width:72px; height:72px; display:grid; place-items:center; border-radius:50%; background:var(--gold); color:#171817; font-weight:900; font-size:1.35rem; }
+.profile-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:var(--space-4); }
+@media (max-width:760px) {
+  .app-shell { display:block; }
+  .app-sidebar { position:fixed; z-index:200; inset:0 auto 0 0; width:260px; transform:translateX(-100%); transition:.22s; box-shadow:var(--shadow); }
+  .app-sidebar.open { transform:none; }
+  .app-menu { display:inline-grid!important; }
+  .profile-grid { grid-template-columns:1fr; }
+}

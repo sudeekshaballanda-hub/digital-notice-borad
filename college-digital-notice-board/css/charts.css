@@ -1,0 +1,23 @@
+/* Purpose: Styles line, bar, donut, and stacked analytics components. */
+.chart-card { min-height:260px; }
+.line-chart { width:100%; height:220px; }
+.line-chart text { fill:var(--text-muted); font-size:10px; }
+.chart-grid-line { stroke:var(--border); stroke-width:1; }
+.chart-line { fill:none; stroke:var(--gold); stroke-width:3; }
+.chart-area { fill:url(#goldArea); opacity:.38; }
+.chart-point { fill:var(--gold); }
+.donut-wrap { display:flex; align-items:center; gap:24px; }
+.donut { width:180px; height:180px; border-radius:50%; position:relative; }
+.donut::after { content:""; position:absolute; inset:34px; border-radius:50%; background:var(--surface); }
+.donut-center { position:absolute; inset:0; z-index:2; display:grid; place-items:center; text-align:center; }
+.legend { display:grid; gap:8px; }
+.legend-row { display:flex; justify-content:space-between; gap:18px; }
+.legend-dot { width:9px; height:9px; display:inline-block; border-radius:50%; margin-right:7px; }
+.stacked-track { height:18px; display:flex; overflow:hidden; border-radius:999px; background:var(--surface-2); }
+.stacked-track span { height:100%; }
+@media (max-width:600px) { .donut-wrap { align-items:flex-start; flex-direction:column; } .donut { width:150px; height:150px; } }
+.donut-svg svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+.chart-normal { stroke:var(--normal); }.chart-important { stroke:var(--important); }.chart-urgent { stroke:var(--urgent); }.chart-success { background:var(--success); }.chart-info { background:var(--info); }.chart-draft { background:var(--bronze); }
+.legend-dot.chart-normal,.legend-dot.chart-important,.legend-dot.chart-urgent { background:currentColor; }
+.legend-dot.chart-normal { color:var(--normal); }.legend-dot.chart-important { color:var(--important); }.legend-dot.chart-urgent { color:var(--urgent); }.legend-dot.chart-success { background:var(--success); }.legend-dot.chart-info { background:var(--info); }.legend-dot.chart-draft { background:var(--bronze); }
+.chart-meter { width:100%; height:12px; accent-color:var(--gold); }

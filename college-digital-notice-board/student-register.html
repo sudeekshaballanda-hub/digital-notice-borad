@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create Student Account | College Digital Notice Board</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/auth.css">
+</head>
+<body id="top" data-access="guest-student">
+  <main class="auth-wrap"><section class="auth-card">
+    <aside class="auth-brand"><img src="assets/images/logo.svg" alt="" width="56" height="56"><p class="eyebrow">Student Portal</p><h2>Your college updates, one place.</h2><p>Save notices, track deadlines and browse every official announcement.</p></aside>
+    <div class="auth-form"><h1>Create Account</h1><p class="muted">Register for the College Digital Notice Board.</p>
+      <p class="security-disclaimer">Demo system: accounts are stored only in this browser's LocalStorage. Do not use your real college password.</p>
+      <form id="register-form" novalidate>
+        <div class="form-control"><label for="reg-name">Full Name</label><input id="reg-name" name="fullName" autocomplete="name"><span class="field-error" id="fullName-error"></span></div>
+        <div class="form-control"><label for="reg-usn">Student ID / USN</label><input id="reg-usn" name="studentId" autocomplete="off"><span class="field-error" id="studentId-error"></span></div>
+        <div class="form-control"><label for="reg-email">College Email Address</label><input id="reg-email" name="email" type="email" autocomplete="email" aria-describedby="email-hint"><small id="email-hint" class="muted">Use your college email</small><span class="field-error" id="email-error"></span></div>
+        <div class="form-control"><label for="reg-department">Department</label><select id="reg-department" name="department"></select><span class="field-error" id="department-error"></span></div>
+        <div class="form-control"><label for="reg-course">Course / Degree</label><select id="reg-course" name="course"></select><span class="field-error" id="course-error"></span></div>
+        <div class="form-control"><label for="reg-semester">Semester / Year</label><select id="reg-semester" name="semester"></select><span class="field-error" id="semester-error"></span></div>
+        <div class="form-control"><label for="reg-password">Password</label><div class="password-wrap"><input id="reg-password" name="password" type="password" autocomplete="new-password"><button id="reg-password-toggle" type="button" class="password-toggle" aria-label="Show password"></button></div><div id="password-strength" class="strength-meter" aria-live="polite"><span></span><span></span><span></span><span></span></div><div id="strength-label" class="strength-label">Weak</div><span class="field-error" id="password-error"></span></div>
+        <div class="form-control"><label for="reg-confirm">Confirm Password</label><div class="password-wrap"><input id="reg-confirm" name="confirmPassword" type="password" autocomplete="new-password"><button id="reg-confirm-toggle" type="button" class="password-toggle" aria-label="Show confirm password"></button></div><span id="match-indicator" class="match-indicator" aria-live="polite"></span><span class="field-error" id="confirmPassword-error"></span></div>
+        <label class="check-row"><input id="reg-terms" name="terms" type="checkbox"><span>I agree to the <button id="open-terms" type="button" class="terms-link">Terms and Conditions</button></span></label><span class="field-error" id="terms-error"></span>
+        <button id="register-submit" type="submit" class="button button-primary auth-submit">Create Account</button>
+      </form>
+      <p>Already have an account? <a class="muted" href="student-login.html"><strong>Log in</strong></a></p>
+      <details class="security-disclaimer"><summary>Security disclaimer</summary><p>This is a frontend-only academic demonstration. Accounts, password hashes and sessions are stored in the browser and can be read or modified by anyone with access to the device. This is NOT secure authentication and must never be used with real credentials or in production.</p></details>
+    </div>
+  </section></main>
+  <script defer src="js/core/config.js"></script><script defer src="js/core/utils.js"></script><script defer src="js/core/storage.js"></script><script defer src="js/core/seed.js"></script><script defer src="js/core/migration.js"></script>
+  <script defer src="js/services/validation.js"></script><script defer src="js/services/auth-service.js"></script><script defer src="js/services/admin-auth-service.js"></script><script defer src="js/services/student-auth-service.js"></script><script defer src="js/services/notice-service.js"></script><script defer src="js/services/access-guard.js"></script><script defer src="js/ui/icons.js"></script><script defer src="js/ui/components.js"></script><script defer src="js/pages/student-register.js"></script>
+</body>
+</html>

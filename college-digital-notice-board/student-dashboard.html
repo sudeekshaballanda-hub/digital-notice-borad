@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Student Dashboard | College Digital Notice Board</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/app-shell.css">
+</head>
+<body id="top" data-access="student">
+  <div class="app-shell"><aside class="app-sidebar" id="student-sidebar"><a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="40" height="40"><span><strong>Student Portal</strong></span></a><nav class="app-nav"><a class="active" href="student-dashboard.html">Dashboard</a><a href="notices.html">All Notices</a><a href="categories.html">Categories</a><a href="#saved">Saved Notices</a><a href="student-profile.html">Profile</a><button type="button" id="student-dashboard-logout">Logout</button></nav></aside>
+  <main class="app-main"><header class="app-topbar"><div class="dashboard-topbar-left"><button type="button" id="student-menu" class="icon-button app-menu" aria-label="Open student menu"></button><div><strong id="student-greeting">Welcome</strong><br><small id="student-date"></small></div></div><button type="button" data-theme-toggle class="icon-button" aria-label="Toggle theme"></button></header><div class="app-content">
+    <section><div class="student-chips" id="student-chips"></div><div id="student-stats" class="stats-grid"></div></section>
+    <div class="dashboard-panels"><section class="dashboard-panel"><h2>Urgent announcements</h2><div id="student-urgent"></div></section><section class="dashboard-panel"><h2>Important notices</h2><div id="student-important"></div></section></div>
+    <div class="dashboard-panels"><section class="dashboard-panel"><h2>Latest announcements</h2><div id="student-latest"></div></section><section class="dashboard-panel"><h2>Expiring soon</h2><div id="student-expiring"></div></section></div>
+    <section class="section"><h2>Notice Browser</h2><div class="toolbar"><div class="form-control search-wrap"><label for="student-search">Search</label><input id="student-search" type="search" placeholder="Search title or description"></div><div class="form-control"><label for="student-category">Category</label><select id="student-category"></select></div><div class="form-control"><label for="student-priority">Priority</label><select id="student-priority"><option value="">All</option><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select></div><div class="form-control"><label for="student-sort">Sort</label><select id="student-sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="priority">Priority</option></select></div></div><div id="student-results" class="grid notice-grid"></div></section>
+    <section id="saved" class="section"><h2>Saved notices</h2><div id="student-saved" class="grid notice-grid"></div></section>
+  </div></main></div>
+  <script defer src="js/core/config.js"></script><script defer src="js/core/utils.js"></script><script defer src="js/core/storage.js"></script><script defer src="js/core/seed.js"></script><script defer src="js/core/migration.js"></script>
+  <script defer src="js/services/validation.js"></script><script defer src="js/services/auth-service.js"></script><script defer src="js/services/admin-auth-service.js"></script><script defer src="js/services/student-auth-service.js"></script><script defer src="js/services/notice-service.js"></script><script defer src="js/services/student-prefs-service.js"></script><script defer src="js/services/activity-service.js"></script><script defer src="js/services/access-guard.js"></script>
+  <script defer src="js/ui/icons.js"></script><script defer src="js/ui/components.js"></script><script defer src="js/ui/layout.js"></script><script defer src="js/pages/student-dashboard.js"></script>
+</body>
+</html>

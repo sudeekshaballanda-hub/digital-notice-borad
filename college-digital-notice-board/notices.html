@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>All Notices | College Digital Notice Board</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body id="top" data-access="public">
+  <header class="site-header" data-site-header></header>
+  <main class="main-content"><div class="container">
+    <div class="page-heading"><p class="eyebrow">Campus Updates</p><h1>All Notices</h1></div>
+    <div class="toolbar" aria-label="Notice filters">
+      <div class="form-control search-wrap"><label for="notice-search">Search</label><input id="notice-search" type="search" placeholder="Search title or description"><button type="button" class="clear-search" aria-label="Clear search">&times;</button></div>
+      <div class="form-control"><label for="category-filter">Category</label><select id="category-filter"></select></div>
+      <div class="form-control"><label for="priority-filter">Priority</label><select id="priority-filter"><option value="">All priorities</option><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select></div>
+      <div class="form-control"><label for="sort-filter">Sort</label><select id="sort-filter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="priority">Priority</option><option value="expiring">Expiring soon</option></select></div>
+      <button id="reset-filters" type="button" class="button button-secondary">Reset filters</button>
+    </div>
+    <p id="result-count" class="result-count" aria-live="polite"></p><div id="notice-results" class="grid notice-grid"></div>
+  </div></main>
+  <footer class="site-footer" data-site-footer></footer>
+  <script defer src="js/core/config.js"></script><script defer src="js/core/utils.js"></script><script defer src="js/core/storage.js"></script><script defer src="js/core/seed.js"></script><script defer src="js/core/migration.js"></script>
+  <script defer src="js/services/validation.js"></script><script defer src="js/services/auth-service.js"></script><script defer src="js/services/admin-auth-service.js"></script><script defer src="js/services/student-auth-service.js"></script><script defer src="js/services/notice-service.js"></script><script defer src="js/services/student-prefs-service.js"></script><script defer src="js/services/access-guard.js"></script>
+  <script defer src="js/ui/icons.js"></script><script defer src="js/ui/components.js"></script><script defer src="js/ui/layout.js"></script><script defer src="js/pages/notices.js"></script>
+</body>
+</html>
