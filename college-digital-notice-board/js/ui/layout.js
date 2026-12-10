@@ -73,7 +73,8 @@
     if (logout) logout.addEventListener("click", async function () {
       var confirmed = await window.NB.ui.confirmModal("Confirm logout","Sign out of your student account?","Logout");
       if (!confirmed) return;
-      window.NB.studentAuth.logout();
+      var result = await window.NB.studentAuth.logout();
+      if (!result.ok) { window.NB.ui.toast(result.error, "error"); return; }
       window.location.href = "index.html";
     });
     if (admin && page !== "admin-dashboard.html") {
@@ -101,7 +102,12 @@
   }
 
   /** Initialize all shared layout pieces. */
-  function initializeLayout() { renderHeader(); renderFooter(); initBackToTop(); }
+  async function initializeLayout() {
+    await window.NB.studentAuth.ready;
+    renderHeader();
+    renderFooter();
+    initBackToTop();
+  }
 
   window.NB.layout = { initializeLayout: initializeLayout, applyTheme: applyTheme };
 })();

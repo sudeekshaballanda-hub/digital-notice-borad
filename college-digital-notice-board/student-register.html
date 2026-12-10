@@ -9,7 +9,7 @@
   <main class="auth-wrap"><section class="auth-card">
     <aside class="auth-brand"><img src="assets/images/logo.svg" alt="" width="56" height="56"><p class="eyebrow">Student Portal</p><h2>Your college updates, one place.</h2><p>Save notices, track deadlines and browse every official announcement.</p></aside>
     <div class="auth-form"><h1>Create Account</h1><p class="muted">Register for the College Digital Notice Board.</p>
-      <p class="security-disclaimer">Demo system: accounts are stored only in this browser's LocalStorage. Do not use your real college password.</p>
+      <p class="security-disclaimer">Your password is handled by Supabase Authentication. Student details are sent as signup metadata; profile creation depends on the configured database trigger.</p>
       <form id="register-form" novalidate>
         <div class="form-control"><label for="reg-name">Full Name</label><input id="reg-name" name="fullName" autocomplete="name"><span class="field-error" id="fullName-error"></span></div>
         <div class="form-control"><label for="reg-usn">Student ID / USN</label><input id="reg-usn" name="studentId" autocomplete="off"><span class="field-error" id="studentId-error"></span></div>
@@ -23,10 +23,12 @@
         <button id="register-submit" type="submit" class="button button-primary auth-submit">Create Account</button>
       </form>
       <p>Already have an account? <a class="muted" href="student-login.html"><strong>Log in</strong></a></p>
-      <details class="security-disclaimer"><summary>Security disclaimer</summary><p>This is a frontend-only academic demonstration. Accounts, password hashes and sessions are stored in the browser and can be read or modified by anyone with access to the device. This is NOT secure authentication and must never be used with real credentials or in production.</p></details>
+      <details class="security-disclaimer"><summary>Security information</summary><p>Authentication is handled by Supabase. Access to the student dashboard requires an authenticated Supabase session. Profile creation depends on the database trigger configured for this project.</p></details>
     </div>
   </section></main>
   <script defer src="js/core/config.js"></script><script defer src="js/core/utils.js"></script><script defer src="js/core/storage.js"></script><script defer src="js/core/seed.js"></script><script defer src="js/core/migration.js"></script>
   <script defer src="js/services/validation.js"></script><script defer src="js/services/auth-service.js"></script><script defer src="js/services/admin-auth-service.js"></script><script defer src="js/services/student-auth-service.js"></script><script defer src="js/services/notice-service.js"></script><script defer src="js/services/access-guard.js"></script><script defer src="js/ui/icons.js"></script><script defer src="js/ui/components.js"></script><script defer src="js/pages/student-register.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
 </body>
 </html>

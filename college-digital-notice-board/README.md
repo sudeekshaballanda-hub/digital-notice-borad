@@ -1,6 +1,6 @@
 # College Digital Notice Board
 
-A frontend-only academic notice platform for visitors, registered students and administrators. The project uses HTML5, CSS3, vanilla JavaScript and browser storage only.
+A static academic notice platform for visitors, registered students and administrators. The project uses HTML5, CSS3, vanilla JavaScript, Supabase Authentication for students, and browser storage for demo notice-board data.
 
 ## User roles
 
@@ -17,10 +17,10 @@ Visitor landing page, public notice search/filter/sort, category browsing, notic
 - HTML5 for semantic pages and forms
 - CSS3 for the graphite/gold design system and responsive layouts
 - Vanilla JavaScript ES6+ for presentation and business logic
-- LocalStorage for notices, accounts, preferences and activity
-- SessionStorage for unticked student sessions and temporary route notices
+- Supabase JS v2 for student Authentication and `public.profiles`
+- LocalStorage/SessionStorage for notice-board demo data, saved-notice preferences, the separate demo admin session, and temporary route notices
 
-No backend, framework, package manager or build tool is used. The site supports direct `file://` use and static HTTP servers.
+No application server, framework, package manager or build tool is used. Serve the site over HTTP and configure the Supabase Auth redirect allowlist for the deployed origin.
 
 ## Design
 
@@ -32,12 +32,11 @@ Typography uses Georgia for display headings and Segoe UI/system sans-serif for 
 
 ```text
 Presentation                         Business Logic                         Data
-js/pages + js/ui  ---------------->  js/services  ----------------------->  js/core/storage.js
-HTML, CSS, DOM rendering              auth, validation, CRUD, prefs          LocalStorage and sessionStorage
-                                       REST-equivalent service APIs
+js/pages + js/ui  ---------------->  js/services  ----------------------->  Supabase Auth + public.profiles
+HTML, CSS, DOM rendering              validation, Auth, notice rules         LocalStorage for demo notice data
 ```
 
-In a production migration, presentation becomes a static or rendered frontend, `js/services` maps to Node.js/Express handlers, and `js/core/storage.js` maps to MySQL repositories.
+Student profile creation relies on a Supabase database trigger. The trigger, table constraints and RLS policies must be verified in the Supabase project; no schema migration is included in this repository. Notice content and administrator authentication remain browser-side demo functionality.
 
 ## Pages and access
 
@@ -62,9 +61,9 @@ In a production migration, presentation becomes a static or rendered frontend, `
 
 Existing notice records are preserved with `id`, `title`, `description`, `categoryId`, `adminId`, `priority`, `publishDate`, `expiryDate`, `status`, `attachment`, `createdAt` and `updatedAt`.
 
-Student accounts contain `id`, `fullName`, `studentId`, `email`, `department`, `course`, `semester`, `passwordHash`, `salt`, `createdAt` and `lastLoginAt`. They do not collect phone numbers, addresses or identity documents.
+Student credentials are managed by Supabase Auth. Signup sends `full_name`, `student_id`, `department`, `course` and `semester` as Auth user metadata; the configured database trigger is responsible for inserting the corresponding `public.profiles` row. Profile reads/updates use that table. No phone numbers, addresses or identity documents are collected.
 
-Students and administrators use independent sessions. The admin session expires after eight hours. Remember-me student sessions expire after seven days; otherwise sessions use sessionStorage.
+Student routes require a server-validated Supabase session and a readable matching profile row. The remember-me choice stores Supabase Auth session data in LocalStorage or SessionStorage; Auth token expiry is controlled by Supabase. Administrator authentication remains a separate browser-side demo flow.
 
 ## Storage keys
 
@@ -88,10 +87,7 @@ Students and administrators use independent sessions. The admin session expires 
 - Email: `admin@college.edu`
 - Password: `Admin@123`
 
-**Student**
-- Email: `aarav.sharma@college.edu`
-- USN: `1CD22CS001`
-- Password: `Student@123`
+Student accounts must be registered through Supabase Auth; the previous browser-demo student account is not a Supabase account.
 
 ## Notice rules
 
@@ -105,13 +101,13 @@ Notice state is always computed:
 
 ## Setup
 
-Open `college-digital-notice-board/index.html` directly, or serve the project with:
+Serve the project over HTTP:
 
 ```text
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/college-digital-notice-board/`.
+Then visit `http://localhost:8000/college-digital-notice-board/`. Configure the matching redirect URL in Supabase Auth before testing email confirmation or password recovery.
 
 ## Resetting demo data
 
@@ -119,9 +115,9 @@ Use **Reset Demo Data** in the administrator overview. The reset restores notice
 
 ## Authentication limitation
 
-> This is a frontend-only academic demonstration. Accounts, password hashes and sessions are stored in the browser and can be read or modified by anyone with access to the device. This is NOT secure authentication and must never be used with real credentials or in production. A real deployment requires server-side authentication (for example Node.js/Express with bcrypt, MySQL and secure HTTP-only sessions).
+Student authentication uses Supabase Auth. Supabase session tokens are held in browser storage by the client, so users should sign out on shared devices. The separate administrator demo authentication and notice data remain browser-side and are not production-secure. Verify the profile trigger and RLS policies in the Supabase Dashboard; this repository cannot confirm their deployed state.
 
-The demo forgot-password flow resets browser-local passwords and does not send email.
+Student password recovery sends a Supabase reset link. Its redirect URL must be included in the Supabase Auth URL allowlist.
 
 ## Browser support
 
@@ -131,10 +127,11 @@ Modern Chrome, Edge, Firefox and Safari with LocalStorage, Crypto API and SVG su
 
 - Browser storage is commonly limited to roughly 5 MB per origin.
 - Data is not shared across browsers or devices.
-- Password storage and sessions are demonstrative and modifiable.
+- Administrator authentication and notice data are demonstrative and modifiable.
+- Profile creation depends on a database trigger and RLS configuration that are not defined in this repository.
 - PDF attachments are limited to 1 MB.
 - The migration leaves existing notices untouched.
 
 ## Future scope
 
-Node.js/Express/MySQL, bcrypt or Argon2 passwords, secure HTTP-only sessions, role permissions, email verification, real reset links, server-side file storage and push notifications.
+Secure server-side administrator authorization, role permissions, server-side file storage and push notifications.

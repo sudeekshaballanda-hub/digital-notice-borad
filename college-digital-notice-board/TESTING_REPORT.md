@@ -1,5 +1,7 @@
 # Testing Report
 
+> The student login/registration browser results below describe the earlier LocalStorage demo and are superseded by the Supabase integration section at the end of this report. They are retained as historical regression notes, not as evidence of live Supabase account creation.
+
 ## Pre-Upgrade Audit
 
 - Existing public notice browsing, category filters, details, date states, dark mode, PDF handling and admin CRUD were preserved.
@@ -73,3 +75,15 @@ CSS breakpoints are implemented at 360 px, 600 px, 760 px, 1024 px and 1280 px. 
 
 - Implemented and browser-smoke-tested: core landing, student login/dashboard, admin login/dashboard/analytics, draft creation and public filtering.
 - No remaining JavaScript syntax errors.
+
+## Supabase student authentication integration
+
+| Check | Result | Notes |
+|---|---|---|
+| Registration metadata | Pass (mocked browser client) | Verified the registration handler calls Supabase `signUp` with `full_name`, `student_id`, `department`, `course` and `semester`, and sends the normalized email/password. No live user was created. |
+| Duplicate email / student ID messages | Pass (mocked Auth/database errors) | Verified Auth duplicate-email and unique `student_id` errors map to student-facing messages. Actual rejection depends on Supabase Auth and the database uniqueness constraint. |
+| Login / invalid credentials | Pass (mocked browser client) | Verified `signInWithPassword` receives the email/password and invalid credentials are displayed. No live login was attempted. |
+| Profile access and dashboard guard | Pass (mocked profile and no-session browser navigation) | A profile row is required for student routes. An unauthenticated dashboard navigation redirected to student login. |
+| Logout | Pass (mocked Auth client) | Verified local student Auth state clears through `signOut({ scope: "local" })`. Live token revocation was not tested. |
+| Auth client and schema columns | Pass (read-only checks) | Browser confirmed the Supabase client methods load. Zero-row reads confirmed `id`, `email`, and the five requested profile columns exist. |
+| Trigger, column types, RLS, live signup | Not verified | No SQL definitions or Dashboard access were available. No live Auth user or profile was created during testing. |

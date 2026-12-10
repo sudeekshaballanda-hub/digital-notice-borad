@@ -1,9 +1,14 @@
 // Purpose: Provides the protected student dashboard and embedded notice browser.
-(function () {
+(async function () {
   "use strict";
-  if (!window.NB.accessGuard.apply()) return;
+  if (!await window.NB.accessGuard.apply()) return;
   var session = window.NB.studentAuth.getSession();
-  var account = window.NB.storage.getCollection(window.NB.config.storageKeys.students).find(function (item) { return item.id === session.studentId; });
+  var profileResult = await window.NB.studentAuth.getProfile();
+  if (!profileResult.ok) {
+    window.NB.ui.toast(profileResult.error, "error");
+    return;
+  }
+  var account = profileResult.data;
   var notices = window.NB.notices;
   var ui = window.NB.ui;
   var utils = window.NB.utils;
@@ -85,7 +90,7 @@
   document.getElementById("student-results").addEventListener("click",handleCardClick);
   document.getElementById("student-saved").addEventListener("click",handleCardClick);
   document.getElementById("student-menu").addEventListener("click",function(){document.getElementById("student-sidebar").classList.toggle("open");});
-  document.getElementById("student-dashboard-logout").addEventListener("click",async function(){var confirmed=await ui.confirmModal("Confirm logout","Sign out of your student account?","Logout");if(!confirmed)return;window.NB.studentAuth.logout();window.location.href="index.html";});
+  document.getElementById("student-dashboard-logout").addEventListener("click",async function(){var confirmed=await ui.confirmModal("Confirm logout","Sign out of your student account?","Logout");if(!confirmed)return;var result=await window.NB.studentAuth.logout();if(!result.ok){ui.toast(result.error,"error");return;}window.location.href="index.html";});
   document.querySelectorAll("[data-theme-toggle]").forEach(function(button){button.addEventListener("click",function(){window.NB.layout.applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");});});
   var prefs = window.NB.studentPrefs.getPrefs(session.studentId); prefs.lastVisit = new Date().toISOString(); window.NB.studentPrefs.setPrefs(session.studentId,prefs);
   ui.refreshAfterStorageChange = function(){renderStats();renderNotices();};

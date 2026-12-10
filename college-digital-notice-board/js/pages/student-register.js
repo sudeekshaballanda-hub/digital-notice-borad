@@ -1,7 +1,7 @@
 // Purpose: Implements the full student registration experience and validation.
-(function () {
+(async function () {
   "use strict";
-  window.NB.accessGuard.apply();
+  if (!await window.NB.accessGuard.apply()) return;
   var config = window.NB.config;
   var ui = window.NB.ui;
   var validation = window.NB.validation;
@@ -83,15 +83,20 @@
       confirmPassword: document.getElementById("reg-confirm").value,
       terms: document.getElementById("reg-terms").checked
     };
-    var result = window.NB.validation.validateStudent(data, window.NB.storage.getCollection(config.storageKeys.students));
+    var result = window.NB.validation.validateStudent(data, []);
     if (!result.valid) { showErrors(result.errors); ui.toast("Please correct the highlighted fields.","error"); return; }
     submit.disabled = true; submit.innerHTML = '<span class="spinner"></span> Creating account';
     var saved = await window.NB.studentAuth.register(data);
     submit.disabled = false; submit.textContent = "Create Account";
     if (!saved.ok) { showErrors(saved.fieldErrors || {}); ui.toast(saved.error,"error"); return; }
-    ui.toast("Account created successfully! Please log in.","success");
-    setTimeout(function () {
-      window.location.href = "student-login.html?registered=1&email=" + encodeURIComponent(saved.data.email);
-    },1500);
+    if (saved.data.needsConfirmation) {
+      ui.toast("Account created. Check your college email to confirm it before logging in.","success");
+      setTimeout(function () {
+        window.location.href = "student-login.html?registered=1&confirmation=1&email=" + encodeURIComponent(saved.data.email);
+      },1800);
+      return;
+    }
+    ui.toast("Account created successfully.","success");
+    setTimeout(function () { window.location.href = "student-dashboard.html"; },1200);
   });
 })();

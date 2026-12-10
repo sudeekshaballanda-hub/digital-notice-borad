@@ -1,0 +1,4 @@
+# Environment and private configuration
+.env
+.env.*
+!.env.example

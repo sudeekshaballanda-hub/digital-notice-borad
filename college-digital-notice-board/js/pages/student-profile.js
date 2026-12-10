@@ -1,13 +1,13 @@
 // Purpose: Implements student profile, password change, saved notices, and account logout.
-(function () {
+(async function () {
   "use strict";
-  if (!window.NB.accessGuard.apply()) return;
+  if (!await window.NB.accessGuard.apply()) return;
   var config = window.NB.config;
-  var storage = window.NB.storage;
-  var session = window.NB.studentAuth.getSession();
-  var account = storage.getCollection(config.storageKeys.students).find(function (item) { return item.id === session.studentId; });
   var ui = window.NB.ui;
   var utils = window.NB.utils;
+  var profileResult = await window.NB.studentAuth.getProfile();
+  if (!profileResult.ok) { ui.toast(profileResult.error, "error"); return; }
+  var account = profileResult.data;
 
   /** Fill profile read-only and editable fields. */
   function populate() {
@@ -36,7 +36,7 @@
   populate(); renderSaved();
   document.getElementById("profile-menu").addEventListener("click",function(){document.getElementById("profile-sidebar").classList.toggle("open");});
   document.querySelectorAll("[data-theme-toggle]").forEach(function(button){button.addEventListener("click",function(){window.NB.layout.applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");});});
-  document.getElementById("profile-form").addEventListener("submit",function(event){
+  document.getElementById("profile-form").addEventListener("submit",async function(event){
     event.preventDefault();
     var data = {
       fullName:document.getElementById("profile-fullname").value,
@@ -46,15 +46,9 @@
     };
     var result = window.NB.validation.validateStudent(data, null, { profileOnly:true });
     if (!result.valid) { document.getElementById("profile-name-error").textContent=result.errors.fullName || ""; ui.toast("Please correct the profile fields.","error"); return; }
-    var students=storage.getCollection(config.storageKeys.students);
-    var index=students.findIndex(function(item){return item.id===account.id;});
-    students[index].fullName=data.fullName.trim().replace(/\s+/g," ");
-    students[index].department=data.department;
-    students[index].course=data.course;
-    students[index].semester=data.semester;
-    var saved=storage.setItem(config.storageKeys.students,students);
-    if (!saved.ok) { ui.toast(saved.error,"error"); return; }
-    account=students[index];
+    var saved=await window.NB.studentAuth.updateProfile(data);
+    if (!saved.ok) { document.getElementById("profile-name-error").textContent=saved.fieldErrors && saved.fieldErrors.fullName || ""; ui.toast(saved.error,"error"); return; }
+    account=saved.data;
     populate();
     ui.toast("Profile updated successfully.","success");
   });
@@ -63,25 +57,19 @@
     var current=document.getElementById("current-password").value;
     var password=document.getElementById("new-password").value;
     var confirm=document.getElementById("confirm-password").value;
-    var candidate=await window.NB.studentAuth.hashPassword(current,account.salt);
-    var valid=(account.passwordHash.indexOf("fallback:")===0 ? candidate===account.passwordHash : candidate===account.passwordHash);
-    if (!valid) { document.getElementById("password-error").textContent="Current password is incorrect."; return; }
     if (password!==confirm) { document.getElementById("password-error").textContent="Passwords do not match."; return; }
     var strength=window.NB.validation.getPasswordStrength(password);
     if (strength.score<3) { document.getElementById("password-error").textContent="Choose a stronger password."; return; }
-    var students=storage.getCollection(config.storageKeys.students);
-    var index=students.findIndex(function(item){return item.id===account.id;});
-    students[index].passwordHash=await window.NB.studentAuth.hashPassword(password,account.salt);
-    var saved=storage.setItem(config.storageKeys.students,students);
-    if (!saved.ok) { ui.toast(saved.error,"error"); return; }
-    account=students[index];
+    var saved=await window.NB.studentAuth.changePassword(current,password);
+    if (!saved.ok) { document.getElementById("password-error").textContent=saved.error; return; }
     document.getElementById("password-error").textContent="";
     ui.toast("Password changed successfully.","success");
   });
   document.getElementById("profile-logout").addEventListener("click",async function(){
     var confirmed=await ui.confirmModal("Confirm logout","Sign out of your student account?","Logout");
     if (!confirmed) return;
-    window.NB.studentAuth.logout();
+    var result=await window.NB.studentAuth.logout();
+    if(!result.ok){ui.toast(result.error,"error");return;}
     window.location.href="index.html";
   });
   document.getElementById("profile-saved").addEventListener("click",function(event){

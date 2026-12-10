@@ -1,12 +1,18 @@
 // Purpose: Implements demo student login, remember-me, and guarded redirects.
-(function () {
+(async function () {
   "use strict";
-  window.NB.accessGuard.apply();
+  if (!await window.NB.accessGuard.apply()) return;
   var ui = window.NB.ui;
   var icons = window.NB.icons;
   var params = new URLSearchParams(window.location.search);
   if (params.get("registered") === "1") {
-    document.getElementById("registered-banner").innerHTML = '<div class="demo-box">Account created successfully! Please log in.</div>';
+    var message = params.get("confirmation") === "1"
+      ? "Account created. Confirm your email using the link we sent before logging in."
+      : "Account created successfully. Please log in.";
+    document.getElementById("registered-banner").innerHTML = '<div class="demo-box">' + window.NB.utils.escapeHTML(message) + "</div>";
+  }
+  if (params.get("passwordReset") === "1") {
+    document.getElementById("registered-banner").innerHTML = '<div class="demo-box">Password reset successfully. Please log in.</div>';
   }
   if (params.get("email")) document.getElementById("student-identifier").value = params.get("email");
   var password = document.getElementById("student-password");
@@ -27,7 +33,7 @@
     document.getElementById("identifier-error").textContent = "";
     document.getElementById("password-error").textContent = "";
     document.getElementById("student-login-error").textContent = "";
-    if (!identifier) { document.getElementById("identifier-error").textContent = "Email or USN is required."; return; }
+    if (!identifier) { document.getElementById("identifier-error").textContent = "College email is required."; return; }
     if (!password.value) { document.getElementById("password-error").textContent = "Password is required."; return; }
     submit.disabled = true; submit.innerHTML = '<span class="spinner"></span> Signing in';
     var result = await window.NB.studentAuth.login(identifier,password.value,document.getElementById("remember-me").checked);

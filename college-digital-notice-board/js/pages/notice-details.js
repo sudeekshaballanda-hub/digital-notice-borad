@@ -1,8 +1,8 @@
 // Purpose: Loads and renders a single notice, PDF actions, and related notices.
-(function () {
+(async function () {
   "use strict";
   window.NB.accessGuard.apply();
-  window.NB.layout.initializeLayout();
+  await window.NB.layout.initializeLayout();
   var utils = window.NB.utils;
   var notices = window.NB.notices;
   var ui = window.NB.ui;
